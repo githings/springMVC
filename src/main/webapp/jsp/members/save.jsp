@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ page import="hello.servlet.domain.member.Member" %>
-<%@ page import="hello.servlet.domain.member.MemberRepository" %>
+<%@ page import="com.example.mvcdemo.domain.member.Member" %>
+<%@ page import="com.example.mvcdemo.domain.member.MemberRepository" %>
 <%
     //request, response 사용 가능
     MemberRepository memberRepository = MemberRepository.getInstance();
@@ -11,7 +11,6 @@
 
     Member member = new Member(username, age);
     memberRepository.save(member);
-
 %>
 <html>
 <head>
@@ -21,7 +20,7 @@
 성공
 <ul>
     <li>id=<%=member.getId()%></li>
-    <li>username=<%=member.getUsername()%></li>
+    <li>username=<%=member.getName()%></li>
     <li>age=<%=member.getAge()%></li>
 </ul>
 <a href="/index.html">메인</a>
