@@ -1,0 +1,30 @@
+package com.example.mvcdemo.servlet.web.frontController.v2.controller;
+
+import com.example.mvcdemo.domain.member.Member;
+import com.example.mvcdemo.domain.member.MemberRepository;
+import com.example.mvcdemo.servlet.web.frontController.MyView;
+import com.example.mvcdemo.servlet.web.frontController.v2.ControllerV2;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import java.io.IOException;
+
+public class MemberSaveControllerV2 implements ControllerV2 {
+
+    private final MemberRepository memberRepository = MemberRepository.getInstance();
+
+    @Override
+    public MyView process(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String name = req.getParameter("username");
+        int age = Integer.parseInt(req.getParameter("age"));
+
+        Member member = new Member(name, age);
+        memberRepository.save(member);
+
+        req.setAttribute("member", member);
+
+        String viewPath = "/WEB-INF/views/save-result.jsp";
+        return new MyView(viewPath);
+    }
+}
